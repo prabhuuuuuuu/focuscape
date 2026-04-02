@@ -1,0 +1,87 @@
+.overlayRoot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  bottom: -12%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  filter: blur(0.4px);
+  animation: floatUp linear infinite;
+}
+
+.cloud {
+  position: absolute;
+  width: 180px;
+  height: 72px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05) 65%, transparent 100%);
+  filter: blur(4px);
+  animation: drift 30s linear infinite;
+}
+
+.grain {
+  position: absolute;
+  inset: -100%;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.08) 0.7px, transparent 0.7px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 18px 18px, 26px 26px;
+  opacity: 0.12;
+  mix-blend-mode: soft-light;
+  animation: grainShift 12s steps(8) infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translate3d(24px, -120vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(-22vw);
+  }
+
+  100% {
+    transform: translateX(120vw);
+  }
+}
+
+@keyframes grainShift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  25% {
+    transform: translate3d(7%, -8%, 0);
+  }
+
+  50% {
+    transform: translate3d(-6%, 6%, 0);
+  }
+
+  75% {
+    transform: translate3d(5%, 10%, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}

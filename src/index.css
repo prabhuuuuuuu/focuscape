@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Inter", system-ui, sans-serif;
+  color: #f1f5f9;
+  background:
+    radial-gradient(circle at top, rgba(99, 102, 241, 0.22), transparent 38%),
+    linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color-scheme: dark;
+  --surface-border: rgba(148, 163, 184, 0.16);
+  --surface-card: rgba(15, 23, 42, 0.64);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(99, 102, 241, 0.22), transparent 38%),
+    linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, rgba(20, 184, 166, 0.08), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(139, 92, 246, 0.14), transparent 24%);
+  mix-blend-mode: screen;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.95), rgba(20, 184, 166, 0.9));
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid rgba(241, 245, 249, 0.95);
+  background: #0f172a;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.45);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid rgba(241, 245, 249, 0.95);
+  background: #0f172a;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.45);
+}
+
+.glass-card {
+  border: 1px solid var(--surface-border);
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.3);
+}
+
+.app-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+.app-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.app-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
